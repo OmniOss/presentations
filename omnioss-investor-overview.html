@@ -1,0 +1,1622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>OmniOss — Internal Investor Briefing</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Reveal.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+
+<style>
+  :root {
+    --bg: #050608;
+    --bg-2: #0c0d12;
+    --line: rgba(255,255,255,0.08);
+    --line-2: rgba(255,255,255,0.14);
+    --ink: #f6f7fb;
+    --ink-2: #c8cbd6;
+    --mute: #7a7e8c;
+    --accent: #ff8a3d;       /* warm amber */
+    --accent-2: #ff3d8a;     /* magenta */
+    --accent-3: #3dd6ff;     /* cyan */
+    --good: #4ce6a0;
+  }
+
+  /* ============= Base ============= */
+  html, body, .reveal { height: 100%; }
+  html { background: var(--bg) !important; }
+  body {
+    background: var(--bg) !important;
+    color: var(--ink) !important;
+    margin: 0;
+    overflow: hidden;
+  }
+  .reveal {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink) !important;
+    background: transparent !important;
+    font-weight: 400;
+    font-size: 24px !important;   /* explicit base — prevents reveal default of 40px from blowing up em sizes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .reveal .slides { text-align: left; color: var(--ink) !important; }
+  .reveal .slides > section,
+  .reveal .slides > section > section {
+    background: transparent !important;
+    color: var(--ink) !important;
+    padding: 48px 80px 70px;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;        /* safety net so any stray overflow can't escape the 800-px slide */
+  }
+  .reveal .slides section h1,
+  .reveal .slides section h2,
+  .reveal .slides section h3,
+  .reveal .slides section h4,
+  .reveal .slides section p,
+  .reveal .slides section li,
+  .reveal .slides section td,
+  .reveal .slides section th,
+  .reveal .slides section span,
+  .reveal .slides section div { color: inherit; }
+
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: -0.035em;
+    margin: 0 0 .35em;
+    line-height: 1.02;
+    font-feature-settings: "ss01","cv11";
+  }
+  .reveal h1 { font-size: 5.0em; font-weight: 800; }
+  .reveal h2 { font-size: 2.8em; font-weight: 800; letter-spacing: -0.04em; }
+  .reveal h3 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.025em; }
+  .reveal h4 { font-size: 0.78em; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: .22em; }
+  .reveal p, .reveal li { font-size: 0.95em; line-height: 1.5; color: var(--ink-2); }
+  .reveal em { color: var(--accent); font-style: normal; font-weight: 700; }
+  .reveal strong { color: var(--ink); font-weight: 700; }
+  .reveal code {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.85em; color: var(--accent-3);
+    background: rgba(255,255,255,0.04); padding: 1px 6px; border-radius: 4px;
+  }
+
+  /* ============= Ambient backdrop ============= */
+  .reveal::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(900px 700px at 75% 8%,  rgba(255,138,61,0.18), transparent 60%),
+      radial-gradient(900px 700px at 12% 96%, rgba(61,214,255,0.15), transparent 60%),
+      radial-gradient(700px 500px at 90% 92%, rgba(255,61,138,0.10), transparent 60%),
+      var(--bg);
+    animation: bgDrift 26s ease-in-out infinite alternate;
+  }
+  @keyframes bgDrift {
+    0%   { background-position: 0% 0%, 0% 0%, 0% 0%, center; filter: hue-rotate(0deg); }
+    100% { background-position: 4% -2%, -3% 4%, 2% -4%, center; filter: hue-rotate(8deg); }
+  }
+
+  /* ============= Title / chapter / hero ============= */
+  .stage { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+
+  .wordmark {
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+    background: linear-gradient(110deg, #fff 0%, var(--accent) 35%, var(--accent-2) 65%, var(--accent-3) 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 9s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+  .wordmark.huge   { font-size: 9.5em; }
+  .wordmark.large  { font-size: 6.5em; }
+
+  .eyebrow {
+    font-size: 0.62em;
+    text-transform: uppercase;
+    letter-spacing: .35em;
+    color: var(--mute);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--mute); }
+
+  .lede {
+    font-size: 1.4em; max-width: 980px; color: var(--ink-2);
+    line-height: 1.45; margin-top: 28px; font-weight: 300;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .sigline {
+    margin-top: 46px; padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--mute); font-size: 0.7em; letter-spacing: .22em; text-transform: uppercase;
+  }
+
+  /* ============= Chapter divider — number small/bold on side ============= */
+  .chapter {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    column-gap: 48px;
+    align-items: center;
+    height: 100%;
+  }
+  .chapter .rail {
+    border-left: 2px solid var(--accent);
+    padding-left: 18px;
+    height: 60%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .chapter .rail .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72em; letter-spacing: .25em; color: var(--mute);
+    margin-bottom: 14px;
+  }
+  .chapter .rail .badge {
+    font-size: 3em; font-weight: 900; color: var(--accent);
+    letter-spacing: -0.03em; line-height: 0.9;
+  }
+  .chapter .body .kick {
+    font-size: 0.62em; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--mute); margin-bottom: 10px;
+  }
+  .chapter .body .title {
+    font-size: 4.6em; font-weight: 900; letter-spacing: -0.045em;
+    color: var(--ink); line-height: 0.96;
+  }
+  .chapter .body .sub {
+    margin-top: 22px; font-size: 1.1em; color: var(--ink-2); max-width: 780px;
+    line-height: 1.5; font-weight: 300;
+  }
+
+  /* Per-slide topic-number side rail */
+  .slide-rail {
+    position: absolute; left: 30px; top: 60px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .slide-rail .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7em; font-weight: 700; color: var(--accent);
+    letter-spacing: .15em;
+    border: 1px solid rgba(255,138,61,0.45);
+    padding: 4px 10px; border-radius: 6px;
+    background: rgba(255,138,61,0.06);
+  }
+  .slide-rail .tick {
+    width: 1px; height: 60px; background: linear-gradient(180deg, var(--accent), transparent);
+  }
+  .slide-with-rail { padding-left: 110px !important; }
+
+  /* ============= Big single-statement slides ============= */
+  .one-word {
+    font-size: 8em; font-weight: 900; letter-spacing: -0.06em; line-height: 0.9;
+    color: var(--ink);
+  }
+  .one-word.gradient {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .three-lines { font-size: 3.6em; font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; }
+  .three-lines .line { display: block; margin-bottom: .12em; }
+  .three-lines .line:nth-child(1) { color: var(--accent); }
+  .three-lines .line:nth-child(2) { color: var(--accent-2); }
+  .three-lines .line:nth-child(3) { color: var(--accent-3); }
+
+  .hero-num {
+    font-size: 5.4em; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9;
+    white-space: nowrap;
+    background: linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent-3) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* ============= Layouts ============= */
+  .split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; height: 100%;
+    align-items: center;
+  }
+  .split.bias-left  { grid-template-columns: 1.2fr 0.8fr; }
+  .split.bias-right { grid-template-columns: 0.8fr 1.2fr; }
+  .split-tight { gap: 32px; }
+  .split-top  { align-items: flex-start; }
+
+  .stack > * + * { margin-top: 18px; }
+  .stack-tight.stack > * + * { margin-top: 10px; }
+
+  /* Full-bleed diagram slide */
+  .full-diagram {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 16px; height: 100%;
+  }
+  .full-diagram .head { }
+  .full-diagram .frame { min-height: 0; display: flex; align-items: stretch; }
+  .full-diagram .strip { font-size: 0.78em; color: var(--mute); }
+
+  /* ============= Cards ============= */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--ink);
+    transition: transform .35s ease, border-color .35s ease, background .35s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255,138,61,0.45); }
+  .card .lab {
+    font-size: 0.6em; text-transform: uppercase; letter-spacing: .22em;
+    color: var(--accent); margin-bottom: 10px; font-weight: 700;
+  }
+  .card .v { font-size: 0.82em; line-height: 1.45; color: var(--ink-2); }
+  .card .v strong { color: var(--ink); font-weight: 600; }
+  .card.muted { background: transparent; border-color: var(--line); }
+  .stack-tight .card { padding: 10px 14px; }
+  .stack-tight .card .lab { margin-bottom: 6px; }
+  .stack-tight .card .v { font-size: 0.78em; line-height: 1.4; }
+  .card.amber  { border-color: rgba(255,138,61,0.45); background: linear-gradient(180deg, rgba(255,138,61,0.06), rgba(255,138,61,0.01)); }
+  .card.cyan   { border-color: rgba(61,214,255,0.40); background: linear-gradient(180deg, rgba(61,214,255,0.06), rgba(61,214,255,0.01)); }
+  .card.pink   { border-color: rgba(255,61,138,0.40); background: linear-gradient(180deg, rgba(255,61,138,0.06), rgba(255,61,138,0.01)); }
+  .card.good   { border-color: rgba(76,230,160,0.40); background: linear-gradient(180deg, rgba(76,230,160,0.06), rgba(76,230,160,0.01)); }
+
+  /* Stat tiles */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .stat {
+    border-top: 1px solid var(--line-2);
+    padding-top: 14px;
+  }
+  .stat .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6em; letter-spacing: .18em;
+    color: var(--mute); text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .stat .v {
+    font-size: 1.45em; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+    line-height: 1.05;
+  }
+  .stat .note { color: var(--ink-2); font-size: 0.78em; margin-top: 4px; line-height: 1.4; }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--line-2);
+    color: var(--ink-2);
+    font-size: 0.6em; text-transform: uppercase; letter-spacing: .18em;
+    margin: 4px 6px 4px 0; font-weight: 600;
+  }
+  .pill.amber  { background: rgba(255,138,61,0.10); border-color: rgba(255,138,61,0.45); color: var(--accent); }
+  .pill.cyan   { background: rgba(61,214,255,0.10); border-color: rgba(61,214,255,0.45); color: var(--accent-3); }
+  .pill.pink   { background: rgba(255,61,138,0.10); border-color: rgba(255,61,138,0.45); color: var(--accent-2); }
+  .pill.good   { background: rgba(76,230,160,0.10); border-color: rgba(76,230,160,0.45); color: var(--good); }
+
+  /* Tables */
+  table.clean { width: 100%; border-collapse: collapse; font-size: 0.76em; }
+  table.clean th, table.clean td {
+    text-align: left; padding: 12px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  table.clean th {
+    color: var(--mute); font-weight: 600;
+    text-transform: uppercase; letter-spacing: .14em; font-size: 0.78em;
+  }
+  table.clean tr:last-child td { border-bottom: 0; }
+  table.clean tr:hover td { background: rgba(255,255,255,0.02); }
+  table.clean.compact th, table.clean.compact td { padding: 7px 12px; }
+  table.clean.compact { font-size: 0.7em; }
+
+  /* Latency budget bars */
+  .budget-row {
+    display: grid; grid-template-columns: 230px 1fr 80px;
+    gap: 14px; align-items: center;
+    padding: 7px 0; font-size: 0.82em;
+  }
+  .budget-row .lbl { color: var(--ink-2); font-weight: 500; }
+  .budget-row .bar {
+    height: 10px; border-radius: 6px; background: rgba(255,255,255,0.05);
+    position: relative; overflow: hidden;
+  }
+  .budget-row .bar::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+    width: var(--w, 50%);
+    border-radius: 6px;
+    animation: barGrow 1.2s cubic-bezier(.21,.87,.32,1) both;
+  }
+  @keyframes barGrow { from { width: 0; } }
+  .budget-row .v { color: var(--ink); font-family: 'JetBrains Mono', monospace; text-align: right; font-size: .9em; }
+  .budget-total { display: grid; grid-template-columns: 230px 1fr 160px; gap: 14px;
+                  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-2); align-items: baseline; }
+  .budget-total .lbl { color: var(--ink); font-weight: 700; font-size: 0.9em; }
+  .budget-total .v { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.0em; text-align: right; white-space: nowrap; }
+
+  /* ============= Mermaid sizing — clamped to slide ============= */
+  .mermaid-frame {
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(0,0,0,0.06));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 22px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 0;
+  }
+  .mermaid-frame.tall    { height: 100%; }
+  .mermaid-frame.medium  { height: 460px; }
+  .mermaid-frame.short   { height: 360px; }
+  .mermaid {
+    text-align: center; min-height: 50px;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mermaid svg {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  .mermaid-error { color: #ff8a8a; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 14px; }
+
+  /* Pillars (3-up) */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .pillar {
+    border-top: 1px solid var(--line-2);
+    padding-top: 22px;
+  }
+  .pillar .num {
+    font-family: 'JetBrains Mono', monospace; color: var(--accent);
+    font-size: 0.66em; letter-spacing: .14em; margin-bottom: 12px;
+  }
+  .pillar .h {
+    font-size: 1.55em; font-weight: 800; letter-spacing: -0.025em; color: var(--ink);
+    line-height: 1.05; margin-bottom: 10px;
+  }
+  .pillar .b { font-size: 0.82em; color: var(--ink-2); line-height: 1.5; }
+
+  /* TAM/SAM/SOM rings */
+  .rings-wrap {
+    position: relative;
+    width: 380px; height: 380px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6em; letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+  }
+  .ring .r-label { font-size: 1em; opacity: .9; }
+  .ring .r-val {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800; letter-spacing: -0.03em;
+    text-transform: none;
+    margin-top: 4px;
+    font-size: 2.4em;
+  }
+  .ring.sam .r-val { font-size: 2.0em; }
+  .ring.som .r-val { font-size: 1.5em; }
+  .ring.tam {
+    width: 380px; height: 380px;
+    border: 2px solid rgba(61,214,255,0.45);
+    background: radial-gradient(circle, transparent 60%, rgba(61,214,255,0.08));
+    color: var(--accent-3);
+  }
+  .ring.sam {
+    width: 260px; height: 260px;
+    border: 2px solid rgba(255,138,61,0.55);
+    background: radial-gradient(circle, transparent 50%, rgba(255,138,61,0.10));
+    color: var(--accent);
+  }
+  .ring.som {
+    width: 140px; height: 140px;
+    border: 2px solid rgba(255,61,138,0.65);
+    background: radial-gradient(circle, rgba(255,61,138,0.18) 30%, rgba(255,61,138,0.04));
+    color: var(--accent-2);
+  }
+
+  /* Footer */
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 26px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--mute); font-size: 0.55em;
+    letter-spacing: .22em; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .footer .brand-mini { color: var(--ink-2); font-weight: 600; letter-spacing: .12em; }
+
+  /* Hero accent orb */
+  .orb {
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.7), transparent 30%),
+      radial-gradient(circle at 70% 70%, var(--accent-2), transparent 65%),
+      radial-gradient(circle at 30% 70%, var(--accent-3), transparent 65%),
+      radial-gradient(circle at 70% 30%, var(--accent), transparent 65%);
+    filter: blur(0.5px);
+    box-shadow:
+      0 0 120px 4px rgba(255,138,61,0.25),
+      inset 0 0 80px rgba(255,255,255,0.05);
+    animation: orbSpin 18s linear infinite, orbPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes orbSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes orbPulse { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 1; transform: scale(1.04); } }
+
+  /* Reveal control polish */
+  .reveal .controls { color: var(--ink-2); }
+  .reveal .controls button { opacity: 0.4; }
+  .reveal .controls button:hover { opacity: 0.95; }
+  .reveal .progress { color: var(--accent); height: 2px; }
+  .reveal .slide-number { color: var(--mute); font-size: 11px; font-family: 'JetBrains Mono', monospace; background: transparent; }
+
+  /* Slide entry animations */
+  .reveal .slides section { transition: opacity 600ms cubic-bezier(.21,.87,.32,1), transform 600ms cubic-bezier(.21,.87,.32,1); }
+
+  /* Fragment animation polish */
+  .reveal .fragment.fade-up { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal .fragment.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* Misc */
+  .small { font-size: 0.7em; color: var(--mute); }
+  .meta-row { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; color: var(--mute); font-size: 0.7em; letter-spacing: .14em; text-transform: uppercase; margin-top: 10px; }
+  .meta-row .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--mute); }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li { padding: 9px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; color: var(--ink-2); }
+  ul.clean li::before { content: ""; width: 8px; height: 1px; background: var(--accent); display: inline-block; }
+  ul.clean li:last-child { border-bottom: 0; }
+
+  /* Two-axis time chart for geographic phasing */
+  .phase-row {
+    display: grid; grid-template-columns: 110px 130px 1fr;
+    gap: 16px; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .phase-row:last-child { border-bottom: 0; }
+  .phase-row .ph { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.72em; letter-spacing: .15em; }
+  .phase-row .yr { color: var(--ink); font-weight: 600; font-size: 0.85em; }
+  .phase-row .geo { color: var(--ink-2); font-size: 0.85em; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ===================== 01 · COLD OPEN ===================== -->
+<section data-transition="fade">
+  <div class="stage">
+    <div class="eyebrow">Internal Investor Briefing &nbsp;·&nbsp; Confidential</div>
+    <div class="wordmark huge">OmniOss</div>
+    <div class="lede">A cloud-native, AI-enabled OSS / BSS platform.</div>
+    <div class="sigline">Technical Overview · Architecture · Market · 3-Month MVP · Roadmap</div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss</span><span>01 / 33</span></div>
+</section>
+
+<!-- ===================== 02 · TAGLINE ===================== -->
+<section data-transition="slide">
+  <div class="stage">
+    <div class="eyebrow">Thesis</div>
+    <h1 style="font-size: 6em;" class="fragment fade-up">One platform.</h1>
+    <p class="fragment fade-up" style="font-size: 1.3em; color: var(--ink-2); font-weight: 300; max-width: 1080px; margin-top: 22px;">
+      For the next generation of operators. <strong>Standards-aligned</strong>, <strong>AI-native</strong>, and <strong>compliant by construction</strong> — from the first commit.
+    </p>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss</span><span>02 / 33</span></div>
+</section>
+
+<!-- ===================== 03 · CHAPTER 01 ===================== -->
+<section data-transition="slide">
+  <div class="chapter">
+    <div class="rail">
+      <div class="num">CHAPTER</div>
+      <div class="badge">01</div>
+    </div>
+    <div class="body">
+      <div class="kick">The Landscape</div>
+      <div class="title">Operators run on yesterday's stack.</div>
+      <div class="sub">New offers measured in quarters. AI bolted on. Regulators move faster than vendors. The middle of the market is wide open.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Chapter 01</span><span>03 / 33</span></div>
+</section>
+
+<!-- ===================== 04 · PAIN: CLOSED ===================== -->
+<section data-transition="fade" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">04</div><div class="tick"></div></div>
+  <div class="stage">
+    <div class="eyebrow">Pain · Closed Stacks</div>
+    <div class="one-word gradient">Closed.</div>
+    <p style="font-size: 1.5em; color: var(--ink-2); margin-top: 32px; max-width: 1000px; font-weight: 300;">
+      Catalog, charging, orchestration locked behind vendor SDKs. Per-subscriber licensing. Multi-year lock-in. A professional-services tax on every change.
+    </p>
+    <div class="meta-row">
+      <span>Amdocs</span><span class="dot"></span><span>Netcracker</span><span class="dot"></span><span>Huawei</span><span class="dot"></span><span>Ericsson</span><span class="dot"></span><span>Oracle</span>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss</span><span>04 / 33</span></div>
+</section>
+
+<!-- ===================== 05 · PAIN: SLOW ===================== -->
+<section data-transition="fade" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">05</div><div class="tick"></div></div>
+  <div class="stage">
+    <div class="eyebrow">Pain · Time to Market</div>
+    <div class="one-word gradient">Slow.</div>
+    <p style="font-size: 1.5em; color: var(--ink-2); margin-top: 32px; max-width: 1000px; font-weight: 300;">
+      A new offer measured in <em>quarters</em>, not weeks. A new partner measured in <em>months</em>. A new market measured in <em>years</em>.
+    </p>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss</span><span>05 / 33</span></div>
+</section>
+
+<!-- ===================== 06 · PAIN: BOLTED ON ===================== -->
+<section data-transition="fade" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">06</div><div class="tick"></div></div>
+  <div class="stage">
+    <div class="eyebrow">Pain · Strategic</div>
+    <div class="one-word gradient">Bolted&nbsp;on.</div>
+    <p style="font-size: 1.5em; color: var(--ink-2); margin-top: 32px; max-width: 1100px; font-weight: 300;">
+      AI lives outside the platform. Predictions arrive too late to matter. Compliance is a document, not a runtime. Audits are a scramble, not a stream.
+    </p>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss</span><span>06 / 33</span></div>
+</section>
+
+<!-- ===================== 07 · WHY NOW ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">07</div><div class="tick"></div></div>
+  <div class="eyebrow">Why now</div>
+  <h2>Four inflections, all converging.</h2>
+  <p style="color: var(--ink-2); max-width: 1080px; margin-top: 8px; font-weight: 300; font-size: 1.05em;">A modern OSS/BSS becomes possible — and necessary — only when these all land at once. They have.</p>
+
+  <div class="grid grid-4" style="margin-top: 28px;">
+    <div class="card amber">
+      <div class="lab">5G &amp; Edge</div>
+      <div class="v"><strong>Network slicing, IMS-over-5G, edge fulfillment</strong> demand sub-50 ms charging and dynamic resource binding. Legacy stacks weren't designed for it.</div>
+    </div>
+    <div class="card pink">
+      <div class="lab">AI in production</div>
+      <div class="v"><strong>LLMs and structured ML</strong> are deployment-ready, governable, and explainable. Telco teams can finally adopt without an unbounded model-risk problem.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">Cloud-native maturity</div>
+      <div class="v"><strong>Kubernetes, Istio, Kafka, Postgres operators</strong> have hardened to telco-grade. Open-source data engines now match commercial throughput.</div>
+    </div>
+    <div class="card good">
+      <div class="lab">Regulatory wave</div>
+      <div class="v"><strong>EU AI Act, PDPL, GDPR, PCI-DSS 4.0, NIS2</strong> compress evolution windows. Compliance-by-construction is the only sustainable answer.</div>
+    </div>
+  </div>
+
+  <div class="meta-row" style="margin-top: 28px;">
+    <span style="color: var(--mute);">Tail-winds</span>
+    <span class="dot"></span>
+    <span>Sovereign-cloud build-outs</span>
+    <span class="dot"></span>
+    <span>Open-RAN momentum</span>
+    <span class="dot"></span>
+    <span>NaaS / Network-as-a-Service</span>
+    <span class="dot"></span>
+    <span>Digital-MVNO licensing reforms</span>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Why now</span><span>07 / 33</span></div>
+</section>
+
+<!-- ===================== 08 · CHAPTER 02 ===================== -->
+<section data-transition="slide">
+  <div class="chapter">
+    <div class="rail">
+      <div class="num">CHAPTER</div>
+      <div class="badge">02</div>
+    </div>
+    <div class="body">
+      <div class="kick">Our Answer</div>
+      <div class="title">A single platform. The next shape.</div>
+      <div class="sub">TM Forum-aligned at every seam. AI as a layer. Compliance as code. Pluggable to the rest of their world.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Chapter 02</span><span>08 / 33</span></div>
+</section>
+
+<!-- ===================== 09 · THESIS — THREE LINES ===================== -->
+<section data-transition="fade" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">09</div><div class="tick"></div></div>
+  <div class="stage">
+    <div class="eyebrow">The OmniOss thesis</div>
+    <div class="three-lines">
+      <span class="line fragment fade-up">Standards-aligned.</span>
+      <span class="line fragment fade-up">AI-native.</span>
+      <span class="line fragment fade-up">Compliant by construction.</span>
+    </div>
+    <p class="fragment fade-up" style="font-size: 1.3em; color: var(--ink-2); margin-top: 32px; max-width: 1080px; font-weight: 300;">
+      Three properties, threaded through every domain — IAM, Order, Charging, Billing, Inventory, Comms, AI, Compliance.
+    </p>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss</span><span>09 / 33</span></div>
+</section>
+
+<!-- ===================== 10 · ARCHITECTURE — full bleed ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">10</div><div class="tick"></div></div>
+  <div class="full-diagram">
+    <div class="head">
+      <div class="eyebrow">OmniOss at a glance</div>
+      <h2 style="font-size: 3.0em;">Layered architecture. <span style="color: var(--mute);">Single platform.</span></h2>
+    </div>
+
+    <div class="frame">
+      <div class="mermaid-frame tall" style="width: 100%;">
+      <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#101218','primaryBorderColor':'#ff8a3d','primaryTextColor':'#f6f7fb','lineColor':'#3a3f50','clusterBkg':'#0c0e14','clusterBorder':'#3a3f50'}}}%%
+flowchart LR
+    UE([Customer · Agent · Partner · NOC])
+    GW[Edge Gateway · Kong · WAF · JWT]
+    MESH[Service Mesh · Istio mTLS]
+
+    subgraph BSS[ BSS Domain ]
+      direction TB
+      IAM[IAM]
+      CAT[Catalog]
+      ORD[Order]
+      OCS[OCS / Charging]
+      BIL[Billing]
+      COM[Comms · Voice · SMS · RCS]
+    end
+    subgraph OSS[ OSS Domain ]
+      direction TB
+      ORCH[Orchestrator]
+      INV[Inventory]
+      ASS[Assurance]
+    end
+    subgraph AIP[ AI Platform ]
+      direction TB
+      FS[Feature Store]
+      LLM[LLM Gateway]
+      VEC[Vector Store · RAG]
+      REG[Model Registry]
+    end
+    subgraph CMP[ Compliance Fabric ]
+      direction TB
+      PDP[Policy-as-Code]
+      AUD[Audit Chain]
+      DSAR[Privacy · DSAR]
+    end
+    subgraph DAT[ Data Tier ]
+      direction TB
+      PG[(Postgres)]
+      RED[(Redis)]
+      SCY[(Scylla)]
+      NEO[(Neo4j)]
+      ES[(Elastic)]
+      KAF[(Kafka)]
+    end
+
+    UE --> GW --> MESH
+    MESH --> BSS
+    MESH --> OSS
+    BSS --- AIP
+    OSS --- AIP
+    BSS --- CMP
+    OSS --- CMP
+    AIP --- CMP
+    BSS --- DAT
+    OSS --- DAT
+    AIP --- DAT
+    CMP --- DAT
+      </pre>
+      </div>
+    </div>
+
+    <div class="stat-strip strip">
+      <div class="stat"><div class="k">Domains</div><div class="v">8</div><div class="note">BSS · OSS · AI · Compliance · Data · Mesh · Edge · Comms</div></div>
+      <div class="stat"><div class="k">Open APIs</div><div class="v">60+</div><div class="note">TM Forum + 3GPP wire interfaces, contract-tested</div></div>
+      <div class="stat"><div class="k">Deployable Services</div><div class="v">~40</div><div class="note">Cloud-native microservices, GitOps-managed</div></div>
+      <div class="stat"><div class="k">Coherence</div><div class="v">One codebase</div><div class="note">No protocol-translation tax between domains</div></div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Architecture</span><span>10 / 33</span></div>
+</section>
+
+<!-- ===================== 11 · TM FORUM ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">11</div><div class="tick"></div></div>
+  <div class="split">
+    <div>
+      <div class="eyebrow">Standards alignment</div>
+      <h2 style="font-size: 3.0em;">Built on TM Forum ODA<br/>from the first commit.</h2>
+      <p style="font-size: 1.05em; color: var(--ink-2); margin-top: 18px; font-weight: 300;">
+        Open APIs at every seam. Investments in standards transfer to <em>any partner, any market</em>. No proprietary contracts, no vendor lock.
+      </p>
+      <div style="margin-top: 22px;">
+        <span class="pill amber">TMF620 Catalog</span>
+        <span class="pill amber">TMF622 Order</span>
+        <span class="pill amber">TMF632 Charging</span>
+        <span class="pill amber">TMF639 Inventory</span>
+        <span class="pill amber">TMF641 Service</span>
+        <span class="pill amber">TMF669 Party</span>
+        <span class="pill cyan">3GPP TS 32.299</span>
+        <span class="pill cyan">3GPP TS 32.291</span>
+        <span class="pill cyan">3GPP TS 33.501</span>
+        <span class="pill cyan">ETSI TS 102 232</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:center;">
+      <div class="orb"></div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Standards</span><span>11 / 33</span></div>
+</section>
+
+<!-- ===================== 12 · ORDER → ACTIVATION ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">12</div><div class="tick"></div></div>
+  <div class="full-diagram">
+    <div class="head">
+      <div class="eyebrow">Order to activation</div>
+      <h2 style="font-size: 2.8em;">From tap, to live, in seconds.</h2>
+    </div>
+    <div class="frame">
+      <div class="mermaid-frame tall" style="width: 100%;">
+      <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#101218','primaryTextColor':'#f6f7fb','primaryBorderColor':'#ff8a3d','lineColor':'#3a3f50','actorBkg':'#0c0e14','actorTextColor':'#f6f7fb','signalColor':'#ff8a3d','signalTextColor':'#c8cbd6','noteBkgColor':'#1a1d28','noteTextColor':'#c8cbd6'}}}%%
+sequenceDiagram
+    autonumber
+    participant UI  as Customer
+    participant GW  as Edge
+    participant ORD as Order
+    participant CAT as Catalog
+    participant OCS as OCS
+    participant ORCH as Orchestrator
+    participant INV as Inventory
+    participant NW  as Network
+
+    UI->>GW: POST /productOrder
+    GW->>GW: WAF · JWT · rate limit
+    GW->>ORD: gRPC CreateOrder
+    ORD->>CAT: GET offering · price plan
+    CAT-->>ORD: offering + plan
+    ORD->>OCS: POST /charging/reservations
+    OCS-->>ORD: 201 reservation
+    ORD-->>UI: 202 + Tracker URL
+    ORD->>+ORCH: bss.order.validated
+    ORCH->>INV: POST /resourceReservation
+    INV-->>ORCH: result
+    ORCH->>NW: provisioning
+    NW-->>ORCH: complete
+    ORCH->>OCS: POST /charging/commit
+    ORCH-->>-UI: SSE state-changed=activated
+      </pre>
+      </div>
+    </div>
+    <div class="strip">Every API call, every event, every log carries the same <code>correlationId</code> — the same reference Sara reads back when she calls support.</div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Order Flow</span><span>12 / 33</span></div>
+</section>
+
+<!-- ===================== 13 · ≤ 50 ms CHARGING ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">13</div><div class="tick"></div></div>
+  <div class="split">
+    <div>
+      <div class="eyebrow">Real-time charging</div>
+      <div class="hero-num">≤ 50ms</div>
+      <h3 style="margin-top: 10px; font-size: 1.4em; color: var(--ink);">p99 reserve. financially correct.</h3>
+      <p style="font-size: 0.95em; color: var(--ink-2); margin-top: 12px; max-width: 540px; font-weight: 300;">
+        The envelope a 5G PDU session needs to clear. Held under load &mdash; not just on the lab bench. Idempotent across retransmits, with daily 3-way reconciliation: wallet &harr; ledger &harr; rated CDR.
+      </p>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 16px;">Hop-by-hop p99 budget</h4>
+      <div class="budget-row"><div class="lbl">Network ingress + sidecar</div><div class="bar" style="--w:6%"></div><div class="v">2.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">IAM Decide (gRPC, cached)</div><div class="bar" style="--w:14%"></div><div class="v">5.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">Rating lookup (LRU)</div><div class="bar" style="--w:14%"></div><div class="v">5.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">Wallet lock + Lua (Redis)</div><div class="bar" style="--w:22%"></div><div class="v">8.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">Ledger append (Scylla)</div><div class="bar" style="--w:28%"></div><div class="v">10.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">Kafka produce (idempotent)</div><div class="bar" style="--w:22%"></div><div class="v">8.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">Sidecar + egress</div><div class="bar" style="--w:6%"></div><div class="v">2.0 ms</div></div>
+      <div class="budget-row"><div class="lbl">Reserved buffer</div><div class="bar" style="--w:28%"></div><div class="v">10.0 ms</div></div>
+      <div class="budget-total"><div class="lbl">End-to-end SLO</div><div></div><div class="v">≤ 50 ms p99</div></div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · OCS Charging</span><span>13 / 33</span></div>
+</section>
+
+<!-- ===================== 14 · COMMS · ARCHITECTURE (full bleed) ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">14</div><div class="tick"></div></div>
+  <div class="full-diagram">
+    <div class="head">
+      <div class="eyebrow">Communication services · architecture</div>
+      <h2 style="font-size: 2.8em;">Self-hosted IMS &amp; SMSC. <span style="color: var(--mute);">Pluggable to anything.</span></h2>
+    </div>
+    <div class="frame">
+      <div class="mermaid-frame tall" style="width: 100%;">
+      <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#101218','primaryBorderColor':'#ff8a3d','primaryTextColor':'#f6f7fb','lineColor':'#3a3f50','clusterBkg':'#0c0e14','clusterBorder':'#3a3f50'}}}%%
+flowchart LR
+    UE[VoLTE · VoNR · VoIP · WebRTC]
+    subgraph EDGE[ Edge / Access ]
+      ESBC[Edge SBC]
+      PCSCF[P-CSCF]
+    end
+    subgraph IMS[ IMS Core ]
+      ICSCF[I-CSCF]
+      SCSCF[S-CSCF]
+      AS[App Servers]
+      BGCF[BGCF]
+      MGCF[MGCF + MGW]
+    end
+    HSS[(HSS / UDM)]
+    subgraph MSG[ Messaging ]
+      SMSC[SMSC]
+      MMSC[MMSC]
+      RCS[RCS UP]
+      USSD[USSD GW]
+    end
+    subgraph IX[ Pluggable Interconnect ]
+      ISBC[Interconnect SBC]
+      T1[Trunk · primary]
+      T2[Trunk · failover]
+      AGG[SMS Aggregator]
+      MAP[Host MNO · MAP]
+    end
+    UE --> ESBC --> PCSCF --> SCSCF
+    SCSCF --> ICSCF
+    SCSCF --> AS
+    SCSCF --> HSS
+    SCSCF --> BGCF --> MGCF
+    BGCF --> ISBC --> T1
+    ISBC --> T2
+    SMSC --> AGG
+    SMSC --> MAP
+    USSD --> MAP
+    RCS --- SMSC
+      </pre>
+      </div>
+    </div>
+    <div class="strip">Edge SBC anchors every call · RTPEngine handles SRTP relay + lawful-intercept duplication · LCR with quality feedback selects per-route partners.</div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Comms · Architecture</span><span>14 / 33</span></div>
+</section>
+
+<!-- ===================== 15 · COMMS · WHY (cards) ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">15</div><div class="tick"></div></div>
+  <div class="eyebrow">Communication services · why it differentiates</div>
+  <h2 style="font-size: 3.0em;">Voice. SMS. MMS. RCS. USSD.<br/><span style="color: var(--mute);">All in one platform.</span></h2>
+
+  <div class="grid grid-2" style="margin-top: 28px;">
+    <div class="card amber">
+      <div class="lab">Pluggable interconnect</div>
+      <div class="v">Carrier SIP trunks &amp; SMS aggregators registered as code. Quality-aware least-cost-routing. Auto-failover on 5xx burst or DLR-fail. Onboard a new partner in days, not quarters.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">VoLTE / VoNR · Full MVNO</div>
+      <div class="v">Own IMS / HSS / SMSC, ride a host MNO's RAN/EPC/5GC via S6a · N8 · Cx · Sh. Same stack falls back to fixed VoIP without spectrum.</div>
+    </div>
+    <div class="card pink">
+      <div class="lab">Compliance per market</div>
+      <div class="v">India DLT (sender + template registration). KSA/GCC sender-ID whitelisting. US STIR/SHAKEN signing + verification. MNP per regulator workflow.</div>
+    </div>
+    <div class="card good">
+      <div class="lab">Lawful intercept ready</div>
+      <div class="v">ETSI TS 102 232 / TS 103 221 handover. Default-disabled per tenant. Isolated namespace. Immutable audit on every activation.</div>
+    </div>
+  </div>
+
+  <div class="meta-row" style="margin-top: 22px;">
+    <span style="color: var(--mute);">Open-source baseline</span>
+    <span class="dot"></span>
+    <span>Kamailio + RTPEngine</span>
+    <span class="dot"></span>
+    <span>Open5GS IMS / HSS</span>
+    <span class="dot"></span>
+    <span>FreeSWITCH</span>
+    <span class="dot"></span>
+    <span>Jambonz · RestComm</span>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Comms · Why</span><span>15 / 33</span></div>
+</section>
+
+<!-- ===================== 16 · AI · ARCHITECTURE (full bleed) ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">16</div><div class="tick"></div></div>
+  <div class="full-diagram">
+    <div class="head">
+      <div class="eyebrow">AI platform · architecture</div>
+      <h2 style="font-size: 3.0em;">AI as a layer. <span style="color: var(--mute);">Not a feature.</span></h2>
+    </div>
+    <div class="frame">
+      <div class="mermaid-frame tall" style="width: 100%;">
+      <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#101218','primaryBorderColor':'#ff3d8a','primaryTextColor':'#f6f7fb','lineColor':'#3a3f50','clusterBkg':'#0c0e14','clusterBorder':'#3a3f50'}}}%%
+flowchart LR
+    subgraph CONS[ Consumers ]
+      direction TB
+      OCS[OCS · fraud]
+      AGT[Agent Console]
+      NOC[NOC · AIOps]
+      ORD[Order · eligibility]
+    end
+    subgraph PL[ AI Platform ]
+      direction TB
+      FS[Feature Store · stream]
+      LLMG[LLM Gateway · PII redact]
+      VEC[Vector Store · RAG]
+      REG[Registry + Eval]
+      RUN[Inference · vLLM · KServe]
+    end
+    subgraph DAT[ Data ]
+      LK[(Lakehouse · Iceberg)]
+      KAF[(Kafka)]
+    end
+    CONS --> PL
+    PL --> RUN
+    PL --> DAT
+    RUN --> CONS
+      </pre>
+      </div>
+    </div>
+    <div class="strip">Hybrid posture · in-region PII inference · recommend-then-execute · explainability mandatory · per-tenant cost &amp; safety guards at the LLM gateway.</div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · AI · Architecture</span><span>16 / 33</span></div>
+</section>
+
+<!-- ===================== 17 · AI · USE CASES ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">17</div><div class="tick"></div></div>
+  <div class="eyebrow">AI platform · use cases</div>
+  <h2 style="font-size: 3.0em;">Every domain plugs in.<br/><span style="color: var(--mute);">Same features, guards, audit.</span></h2>
+
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card amber">
+      <div class="lab">M1 · OCS Real-Time Fraud</div>
+      <div class="v">In-process scorer. Sub-1 ms. SHAP-explainable. Stays inside the 50 ms reserve budget. Recommend-only — humans approve every block.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">M1 · Agent Assist</div>
+      <div class="v">In-region self-hosted LLM. RAG over catalog + KB + account context. Auto-summary, draft response, charge explainer. Agent edits before send.</div>
+    </div>
+    <div class="card pink">
+      <div class="lab">M1 · AIOps Correlation</div>
+      <div class="v">Alert clustering. Root-cause hint with cited recent changes. First-update draft for the IC. Pager noise down, MTTR down.</div>
+    </div>
+    <div class="card good">
+      <div class="lab">M2 · Bill-Shock + Churn</div>
+      <div class="v">Mid-cycle invoice forecast with proactive offer. Usage-decline churn signal piped to retention. Templated comms — no genAI to customer (yet).</div>
+    </div>
+    <div class="card amber">
+      <div class="lab">M3 · Closed-Loop Assurance</div>
+      <div class="v">SLA-breach prediction → auto-remediate within capped guardrails. The path to TM Forum Autonomous Networks Level 3+.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">M3 · Federated Fraud</div>
+      <div class="v">Cross-tenant fraud signals shared without raw data movement. Differential-privacy weights. Industry-wide signal, tenant-level isolation.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · AI · Use Cases</span><span>17 / 33</span></div>
+</section>
+
+<!-- ===================== 18 · COMPLIANCE FABRIC ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">18</div><div class="tick"></div></div>
+  <div class="full-diagram">
+    <div class="head">
+      <div class="eyebrow">Compliance fabric</div>
+      <h2 style="font-size: 2.8em;">New regulations? <span style="color: var(--mute);">Configuration, not rebuilds.</span></h2>
+    </div>
+    <div class="frame">
+      <div class="mermaid-frame medium" style="width: 100%;">
+      <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#101218','primaryBorderColor':'#4ce6a0','primaryTextColor':'#f6f7fb','lineColor':'#3a3f50','clusterBkg':'#0c0e14','clusterBorder':'#3a3f50'}}}%%
+flowchart LR
+    SVC[Domain · UI · AI] --> PDP{Policy Decision · OPA / Cedar}
+    TENANT[Tenant Profile Registry] --> PDP
+    CTL[Control Catalogue · ~600] --> PDP
+    PDP --> EVID[Evidence Pipeline · continuous]
+    EVID --> CHAIN[Audit Chain · Merkle + TSA + Ledger]
+    CHAIN --> AUD[Auditor Read Surface]
+    SVC --> CHAIN
+    EVID --> HEAT[Live Heat-Map · per tenant]
+      </pre>
+      </div>
+    </div>
+    <div>
+      <span class="pill good">GDPR</span>
+      <span class="pill good">CCPA</span>
+      <span class="pill good">PDPL</span>
+      <span class="pill good">DPDP</span>
+      <span class="pill good">LGPD</span>
+      <span class="pill good">PCI-DSS 4.0</span>
+      <span class="pill good">PSD2</span>
+      <span class="pill good">SOX</span>
+      <span class="pill good">EU AI Act</span>
+      <span class="pill good">NIST AI RMF</span>
+      <span class="pill good">ISO 27001 / 42001</span>
+      <span class="pill good">SOC 2</span>
+      <span class="pill good">NIS2</span>
+      <span class="pill good">ETSI LI</span>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Compliance</span><span>18 / 33</span></div>
+</section>
+
+<!-- ===================== 19 · TECH STACK ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">19</div><div class="tick"></div></div>
+  <div class="eyebrow">Technology stack</div>
+  <h2 style="font-size: 2.4em;">Open. Cloud-native. <span style="color: var(--mute);">Telco-grade.</span></h2>
+
+  <div class="grid grid-3 stack-tight" style="margin-top: 18px; gap: 12px;">
+    <div class="card">
+      <div class="lab">Runtime &amp; Mesh</div>
+      <div class="v">Kubernetes · Istio (strict mTLS) · Kong / APISIX · Envoy · cert-manager · OPA Gatekeeper</div>
+    </div>
+    <div class="card">
+      <div class="lab">Languages</div>
+      <div class="v">Go (OCS, comms adapters) · Java/Kotlin (Order, Inventory) · TypeScript / React (UI) · Python (AI services)</div>
+    </div>
+    <div class="card">
+      <div class="lab">Data Tier</div>
+      <div class="v">PostgreSQL · Redis Cluster · Scylla / Cassandra · Neo4j · Elasticsearch · Kafka · S3 + Iceberg lakehouse</div>
+    </div>
+    <div class="card">
+      <div class="lab">Telecom Stack</div>
+      <div class="v">Kamailio + RTPEngine · Open5GS IMS / HSS · FreeSWITCH · Jambonz / RestComm · PowerDNS ENUM · Kannel SMSC</div>
+    </div>
+    <div class="card">
+      <div class="lab">AI &amp; ML</div>
+      <div class="v">KServe · Triton · vLLM · pgvector / Qdrant · Feast-style feature store · MLflow · OTLP for ML</div>
+    </div>
+    <div class="card">
+      <div class="lab">Observability &amp; CI/CD</div>
+      <div class="v">Prometheus / Mimir · Loki · Tempo · Grafana · GitOps (Argo CD) · Sigstore image signing · SBOM</div>
+    </div>
+    <div class="card">
+      <div class="lab">Security</div>
+      <div class="v">SPIFFE / SPIRE · external secret manager · HSM-backed keys · STIR/SHAKEN signer · DLT adapters</div>
+    </div>
+    <div class="card">
+      <div class="lab">Payments</div>
+      <div class="v">Stripe primary (SAQ-A / A-EP scope) · pluggable PSP adapter · webhook signing into the audit chain</div>
+    </div>
+    <div class="card">
+      <div class="lab">Compliance Tools</div>
+      <div class="v">OPA · Cedar · SCF control crosswalks · RFC 3161 TSA · Merkle verifier · privacy-ops platform</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Stack</span><span>19 / 33</span></div>
+</section>
+
+<!-- ===================== 20 · DIFFERENTIATORS ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">20</div><div class="tick"></div></div>
+  <div class="eyebrow">Why OmniOss</div>
+  <h2 style="font-size: 3.0em;">The shape of a modern operator stack.</h2>
+
+  <table class="clean" style="margin-top: 22px;">
+    <thead><tr><th>Dimension</th><th>Legacy OSS / BSS</th><th>OmniOss</th></tr></thead>
+    <tbody>
+      <tr><td>Architecture</td><td>Monolithic, vendor-bundled</td><td>Cloud-native microservices · GitOps · mesh-secured</td></tr>
+      <tr><td>Standards</td><td>Proprietary contracts</td><td>TM Forum ODA · Open APIs · 3GPP charging</td></tr>
+      <tr><td>AI</td><td>Bolt-on, batch</td><td>Native platform layer · sub-1 ms in-process · explainable</td></tr>
+      <tr><td>Compliance</td><td>Document-driven, audit-week scramble</td><td>Policy-as-code · continuous evidence · notarized chain</td></tr>
+      <tr><td>Interconnect</td><td>Hard-coded per partner</td><td>Pluggable trunks &amp; aggregators · LCR with quality feedback</td></tr>
+      <tr><td>Time-to-pilot</td><td>12–24 months</td><td>3-month MVP go-live</td></tr>
+      <tr><td>Residency</td><td>Optional / opaque</td><td>Strict in-country by default · sovereign-tenant tier</td></tr>
+      <tr><td>Voice + SMS</td><td>Black-box vendor IMS / SMSC</td><td>Self-hosted open-source · pluggable to externals</td></tr>
+      <tr><td>Audit posture</td><td>Trust the logs</td><td>Hash-chained · TSA-notarized · auditor-read-only</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span class="brand-mini">OmniOss · Differentiators</span><span>20 / 33</span></div>
+</section>
+
+<!-- ===================== 21 · CHAPTER 03 — MARKET ===================== -->
+<section data-transition="slide">
+  <div class="chapter">
+    <div class="rail">
+      <div class="num">CHAPTER</div>
+      <div class="badge">03</div>
+    </div>
+    <div class="body">
+      <div class="kick">Market</div>
+      <div class="title">Where we play.<br/>And where we win first.</div>
+      <div class="sub">Sized strategically, not financially. The conviction is in the wedge — modern, regulated, AI-native operators — not in the headline number.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Chapter 03</span><span>21 / 33</span></div>
+</section>
+
+<!-- ===================== 22 · TAM / SAM / SOM ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">22</div><div class="tick"></div></div>
+  <div class="split bias-right">
+    <div style="display:flex; align-items:center; justify-content:center;">
+      <div class="rings-wrap">
+        <div class="ring tam"><div class="r-label">TAM</div><div class="r-val">~$60B</div></div>
+        <div class="ring sam"><div class="r-label">SAM</div><div class="r-val">~$12B</div></div>
+        <div class="ring som"><div class="r-label">SOM</div><div class="r-val">$1.5B</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Market scope · industry estimates</div>
+      <h2 style="font-size: 2.0em;">Large market. <span style="color: var(--mute);">Open at the seams.</span></h2>
+      <p style="color: var(--ink-2); font-size: 0.88em; max-width: 600px; margin-top: 8px; font-weight: 300;">
+        The full operator-stack market is large and growing. We chase the modern, cloud-native, AI-ready slice — where the legacy stack is most exposed and renewal cycles are tightest.
+      </p>
+
+      <div class="stack stack-tight" style="margin-top: 10px;">
+        <div class="card cyan">
+          <div class="lab">TAM · ~$60B today &nbsp;→&nbsp; ~$95B by 2030</div>
+          <div class="v"><strong>Global telecom OSS / BSS spend.</strong> All operators, all geographies, all stack layers. Aggregated industry estimates (Gartner · IDC · MarketsandMarkets).</div>
+        </div>
+        <div class="card amber">
+          <div class="lab">SAM · ~$12B today &nbsp;→&nbsp; ~$28B by 2030</div>
+          <div class="v"><strong>Cloud-native, AI-ready operators.</strong> Digital MVNOs, modernizing regional MNOs, NaaS, sovereign operators. Roughly 2× the broader market's growth rate.</div>
+        </div>
+        <div class="card pink">
+          <div class="lab">SOM · ~$1.5–3B initial reachable</div>
+          <div class="v"><strong>Phase-1 geographies.</strong> South Asia + Middle East digital operators. Clear regulator alignment, host-MNO partnership patterns, 3-month-pilot appetite.</div>
+        </div>
+      </div>
+
+      <div class="meta-row" style="margin-top: 10px; font-size: 0.62em;">
+        <span style="color: var(--mute);">CAGR</span>
+        <span class="dot"></span>
+        <span style="color: var(--accent-3);">TAM ~7%</span>
+        <span class="dot"></span>
+        <span style="color: var(--accent);">SAM ~15–18%</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · TAM / SAM / SOM</span><span>22 / 33</span></div>
+</section>
+
+<!-- ===================== 23 · THE WEDGE — Competitive substitution ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">23</div><div class="tick"></div></div>
+  <div class="eyebrow">The wedge · why operators switch</div>
+  <h2 style="font-size: 2.0em;">Better stack. <span style="color: var(--mute);">Better rates.</span></h2>
+  <p style="color: var(--ink-2); font-size: 0.85em; max-width: 1080px; margin-top: 6px; font-weight: 300;">
+    The incumbent landscape is concentrated, expensive, and slow to evolve — and operators are stuck inside renewal cycles they want out of. That is the opening.
+  </p>
+
+  <div class="grid grid-3 stack-tight" style="margin-top: 12px; gap: 12px;">
+    <div class="card amber">
+      <div class="lab">TCO advantage</div>
+      <div class="v"><span style="font-size: 1.5em; font-weight: 800; color: var(--accent); display: block; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em;">40–60%</span>lower 5-year TCO vs incumbent stacks. Cloud-native + open-source baseline + no per-subscriber licensing tax.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">Time to value</div>
+      <div class="v"><span style="font-size: 1.5em; font-weight: 800; color: var(--accent-3); display: block; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em;">~10×</span>faster from contract to first transaction. 3-month pilot vs 12–24 month incumbent deployments.</div>
+    </div>
+    <div class="card pink">
+      <div class="lab">Renewal flow · acquisition</div>
+      <div class="v"><span style="font-size: 1.5em; font-weight: 800; color: var(--accent-2); display: block; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em;">5–8 yr</span>typical incumbent BSS contract length. Every operator hits a renewal moment — better rate + drop-in TMF compatibility wins it.</div>
+    </div>
+  </div>
+
+  <table class="clean compact" style="margin-top: 12px;">
+    <thead><tr><th>Incumbent</th><th>Strength</th><th>Where the opening lives</th></tr></thead>
+    <tbody>
+      <tr><td>Amdocs</td><td>Tier-1 dominance</td><td>Heavy multi-year licensing · slow release cycles · professional-services tax on every change</td></tr>
+      <tr><td>Netcracker (Oracle)</td><td>OSS depth · catalog</td><td>Closed stack · weak AI integration · expensive coupling to peer cloud-native systems</td></tr>
+      <tr><td>Oracle BSS / CC&amp;B</td><td>Enterprise data layer</td><td>Per-subscriber licensing tax · monolithic deploys · cloud migration is a second contract</td></tr>
+      <tr><td>Huawei</td><td>Aggressive pricing</td><td>Geopolitical friction in many regions · sovereign-tier risk · slow western roadmap</td></tr>
+      <tr><td>Ericsson</td><td>Telco-grade reliability</td><td>Long deployment cycles · tightly coupled to vendor network elements</td></tr>
+      <tr><td>CSG · Comviva · Optiva</td><td>Mid-market footprint</td><td>Fragmented modern coverage · limited AI-native posture · uneven cloud roadmap</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer"><span class="brand-mini">OmniOss · The Wedge</span><span>23 / 33</span></div>
+</section>
+
+<!-- ===================== 24 · CUSTOMER SEGMENTS ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">24</div><div class="tick"></div></div>
+  <div class="eyebrow">Customer segments</div>
+  <h2 style="font-size: 3.0em;">Who buys this. <span style="color: var(--mute);">And why.</span></h2>
+
+  <div class="grid grid-3" style="margin-top: 24px;">
+    <div class="card amber">
+      <div class="lab">Digital MVNOs</div>
+      <div class="v"><strong>Highest fit.</strong> Need a full stack quickly, lack the appetite for a year-long Amdocs deployment. Want voice + SMS + data on day one.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">Regional MNOs · modernization</div>
+      <div class="v"><strong>High fit.</strong> Modernizing a legacy stack while keeping the existing one running. We carve a domain (e.g., charging) and integrate via TMF Open APIs.</div>
+    </div>
+    <div class="card pink">
+      <div class="lab">IoT / M2M operators</div>
+      <div class="v"><strong>High fit.</strong> Massive subscriber count, low ARPU, automation-first culture. Real-time charging and AI fraud are decisive.</div>
+    </div>
+    <div class="card good">
+      <div class="lab">Sovereign / national operators</div>
+      <div class="v"><strong>Strategic fit.</strong> Strict in-country residency, lawful intercept, tenant profile per regulator — out-of-the-box.</div>
+    </div>
+    <div class="card amber">
+      <div class="lab">NaaS / wholesale</div>
+      <div class="v"><strong>Emerging fit.</strong> Pluggable interconnect lets a wholesaler stitch capacity from many partners and price it through one stack.</div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">Enterprise B2B telcos</div>
+      <div class="v"><strong>Fit for SMB.</strong> Bulk lines, cost centers, SLA-grade reporting. The B2B portal and bulk CSV flows are designed for this.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Segments</span><span>24 / 33</span></div>
+</section>
+
+<!-- ===================== 25 · GO-TO-MARKET ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">25</div><div class="tick"></div></div>
+  <div class="eyebrow">Go-to-market motion</div>
+  <h2 style="font-size: 3.0em;">Direct + system integrators<br/><span style="color: var(--mute);">+ marketplaces + open source.</span></h2>
+
+  <div class="pillars" style="margin-top: 28px;">
+    <div class="pillar">
+      <div class="num">PRIMARY · DIRECT</div>
+      <div class="h">Operator CTO motion.</div>
+      <div class="b">Direct conversations with CTO / CDO at digital MVNOs and modernizing MNOs. Reference architectures, pilot proposals, joint design workshops.</div>
+    </div>
+    <div class="pillar">
+      <div class="num">PARALLEL · SI ALLIANCES</div>
+      <div class="h">Delivery leverage.</div>
+      <div class="b">Alliances with TCS, Tech Mahindra, Wipro, NTT Data, Capgemini, Accenture for in-country implementation. They sell delivery; we sell platform.</div>
+    </div>
+    <div class="pillar">
+      <div class="num">DIGITAL · MARKETPLACES</div>
+      <div class="h">Self-serve discovery.</div>
+      <div class="b">AWS / Azure / GCP marketplace listings for the AI platform layer + Stripe-fronted billing module. Inbound from teams that find us through search.</div>
+    </div>
+  </div>
+
+  <div class="meta-row" style="margin-top: 32px;">
+    <span style="color: var(--mute);">Reinforcing motion</span>
+    <span class="dot"></span>
+    <span>Open-source community + dev SDKs</span>
+    <span class="dot"></span>
+    <span>Reference architectures co-published with TM Forum</span>
+    <span class="dot"></span>
+    <span>Industry events (DTW, MWC, TM Forum Catalysts)</span>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · GTM</span><span>25 / 33</span></div>
+</section>
+
+<!-- ===================== 26 · GEOGRAPHIC PHASING ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">26</div><div class="tick"></div></div>
+  <div class="eyebrow">Geographic phasing</div>
+  <h2 style="font-size: 3.0em;">Where we land. <span style="color: var(--mute);">In what order.</span></h2>
+
+  <div style="margin-top: 28px;">
+    <div class="phase-row">
+      <div class="ph">PHASE · 01</div>
+      <div class="yr">Year 1</div>
+      <div class="geo"><strong>South Asia + Middle East.</strong> Pakistan · India · Bangladesh · UAE · Saudi Arabia. High-growth digital-MVNO licensing reform, regulator engagement available, host-MNO partnership patterns established.</div>
+    </div>
+    <div class="phase-row">
+      <div class="ph">PHASE · 02</div>
+      <div class="yr">Year 2</div>
+      <div class="geo"><strong>Africa + Southeast Asia.</strong> Kenya · Nigeria · Egypt · Indonesia · Vietnam · Philippines. Mobile-money flows, M-Pesa-style integrations, regulator templates extend.</div>
+    </div>
+    <div class="phase-row">
+      <div class="ph">PHASE · 03</div>
+      <div class="yr">Year 3</div>
+      <div class="geo"><strong>Latin America + EU.</strong> Brazil · Mexico · Colombia · Spain · Germany · Netherlands. Compliance-stringent — EU AI Act, GDPR, NIS2 require platform maturity earned in earlier phases.</div>
+    </div>
+    <div class="phase-row">
+      <div class="ph">PHASE · 04</div>
+      <div class="yr">Year 4+</div>
+      <div class="geo"><strong>North America.</strong> US · Canada. STIR/SHAKEN, PCI-DSS 4.0, state-AI laws, FCC obligations. Land after a track record exists — the entry bar is the highest.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Geography</span><span>26 / 33</span></div>
+</section>
+
+<!-- ===================== 26 · CHAPTER 04 — PATH TO LIVE ===================== -->
+<section data-transition="slide">
+  <div class="chapter">
+    <div class="rail">
+      <div class="num">CHAPTER</div>
+      <div class="badge">04</div>
+    </div>
+    <div class="body">
+      <div class="kick">Path to Live</div>
+      <div class="title">From blueprint to pilot in 3 months.</div>
+      <div class="sub">Then 18-month v1, then a multi-year ambition. Phased, evidence-led, defensible at every gate.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Chapter 04</span><span>27 / 33</span></div>
+</section>
+
+<!-- ===================== 27 · 3 MONTHS MVP ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">28</div><div class="tick"></div></div>
+  <div class="eyebrow">MVP · pilot go-live</div>
+  <h2 style="font-size: 4.6em; line-height: 0.95; margin-bottom: 6px;">3 months.</h2>
+  <p style="font-size: 1.05em; color: var(--ink-2); max-width: 1080px; font-weight: 300; margin-bottom: 22px;">
+    Foundations, order &amp; charge, pilot. Scope frozen. Cut-line drawn. Deferrals named.
+  </p>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="num">M01 · FOUNDATIONS</div>
+      <div class="h">Build the floor.</div>
+      <div class="b">K8s · Istio · Kong · IAM (OIDC) · Catalog · Stripe · OCS skeleton · SMS via single aggregator · customer portal shell.</div>
+    </div>
+    <div class="pillar">
+      <div class="num">M02 · ORDER &amp; CHARGE</div>
+      <div class="h">Make it real.</div>
+      <div class="b">TMF622 order intake · saga · billing cycle v1 · invoice PDF · agent console · audit logs · residency enforcement · DSAR endpoints.</div>
+    </div>
+    <div class="pillar">
+      <div class="num">M03 · SOAK &amp; PILOT</div>
+      <div class="h">Prove it.</div>
+      <div class="b">Golden-path probe · soak + chaos · runbooks · on-call · single-tenant onboarding · go-live.</div>
+    </div>
+  </div>
+
+  <div class="meta-row" style="margin-top: 28px;">
+    <span style="color: var(--mute);">Deferred</span>
+    <span class="dot"></span>
+    <span>Voice · IMS</span>
+    <span class="dot"></span>
+    <span>RCS · MMS · MNP</span>
+    <span class="dot"></span>
+    <span>AI flagship</span>
+    <span class="dot"></span>
+    <span>Notarized audit</span>
+    <span class="dot"></span>
+    <span>Multi-region DR</span>
+    <span class="dot"></span>
+    <span>LI activation</span>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · MVP</span><span>28 / 33</span></div>
+</section>
+
+<!-- ===================== 28 · ROADMAP ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">29</div><div class="tick"></div></div>
+  <div class="full-diagram">
+    <div class="head">
+      <div class="eyebrow">Phased delivery</div>
+      <h2 style="font-size: 2.6em;">The 18-month build, in motion.</h2>
+    </div>
+    <div class="frame">
+      <div class="mermaid-frame tall" style="width: 100%;">
+      <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#0c0e14','primaryBorderColor':'#ff8a3d','primaryTextColor':'#f6f7fb','lineColor':'#3a3f50','sectionBkgColor':'#0a0c12','altSectionBkgColor':'#0d0f15','gridColor':'#262a37','todayLineColor':'#ff3d8a','taskBkgColor':'#1a1d28','taskTextColor':'#f6f7fb','taskBorderColor':'#ff8a3d'}}}%%
+gantt
+    dateFormat  YYYY-MM-DD
+    title       OmniOss Phased Delivery
+    section M1 · MVP
+    Foundations + IAM + Catalog + Stripe :a1, 2026-05-01, 30d
+    Order + OCS + SMS aggregator :a2, after a1, 30d
+    Soak + Pilot tenant :a3, after a2, 30d
+    section M2 · Scale
+    AI flagship — fraud · agent · AIOps :b1, after a3, 90d
+    Voice + SBC + IMS core :b2, after a3, 120d
+    Compliance maturity — notarized audit :b3, after a3, 90d
+    Multi-region DR :b4, after b1, 60d
+    section M3 · Hardening
+    Closed-loop assurance v1 :c1, after b2, 90d
+    RCS · MMS · USSD · MNP :c2, after b2, 120d
+    LI regulator acceptance :c3, after b3, 90d
+    AI maturity — bill-shock · churn :c4, after b1, 90d
+    section Forward
+    Federated fraud · digital twin :d1, after c1, 120d
+    Customer-facing genAI :d2, after c4, 120d
+      </pre>
+      </div>
+    </div>
+    <div class="strip">Each gate is evidence-led. Compliance heat-map green, soak passes, DR drill timed — promotion criteria are machine-checked, not opinion.</div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Roadmap</span><span>29 / 33</span></div>
+</section>
+
+<!-- ===================== 29 · AN-LEVEL ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">30</div><div class="tick"></div></div>
+  <div class="eyebrow">Autonomous Networks</div>
+  <h2 style="font-size: 3.0em;">North star: TM Forum AN-Level.</h2>
+
+  <div class="mermaid-frame" style="height: 240px; margin-top: 16px;">
+  <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, sans-serif','primaryColor':'#101218','primaryBorderColor':'#ff3d8a','primaryTextColor':'#f6f7fb','lineColor':'#3a3f50'}}}%%
+flowchart LR
+    L0[L0 · Manual] --> L1[L1 · Assisted]
+    L1 --> L2[L2 · Partial<br/><b>MVP target</b>]
+    L2 --> L3[L3 · Conditional<br/><b>M2 target</b>]
+    L3 --> L4[L4 · High autonomy<br/><b>M3 ambition</b>]
+    L4 --> L5[L5 · Full]
+  </pre>
+  </div>
+
+  <div class="grid grid-3" style="margin-top: 14px;">
+    <div class="card"><div class="lab">L2 · MVP</div><div class="v">Agent assist · AIOps correlation · auto-routing for SIP &amp; SMS within tight guardrails.</div></div>
+    <div class="card"><div class="lab">L3 · M2</div><div class="v">Closed-loop assurance v1 · capacity recommendations executed by orchestrator · fraud auto-flag with human review.</div></div>
+    <div class="card"><div class="lab">L4 · M3</div><div class="v">Digital twin · cross-domain optimizer · federated fraud signals across tenants with differential privacy.</div></div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · AN-Level</span><span>30 / 33</span></div>
+</section>
+
+<!-- ===================== 30 · OPERATING POSTURE ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">31</div><div class="tick"></div></div>
+  <div class="eyebrow">Operating posture</div>
+  <h2 style="font-size: 3.0em;">Built to be defensible.<br/><span style="color: var(--mute);">Technically and politically.</span></h2>
+
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card amber">
+      <div class="lab">Reliability targets · v1</div>
+      <div class="v">
+        <p>IAM token issue · 99.95 %</p>
+        <p>OCS reservation · 99.99 % · p99 ≤ 50 ms</p>
+        <p>Order intake · 99.90 % · p95 ≤ 500 ms</p>
+        <p>Inventory query · 99.90 % · p95 ≤ 100 ms</p>
+        <p>Billing cycle · 100 % before cut-off</p>
+      </div>
+    </div>
+    <div class="card cyan">
+      <div class="lab">Disaster recovery</div>
+      <div class="v">
+        <p>Tier-0 charging · RPO ≤ 5 min · RTO ≤ 15 min</p>
+        <p>Tier-1 order / inventory · RPO ≤ 15 min · RTO ≤ 30 min</p>
+        <p>Quarterly drills · auto-captured timing evidence</p>
+      </div>
+    </div>
+    <div class="card pink">
+      <div class="lab">Security</div>
+      <div class="v">
+        <p>Strict mTLS east-west · SPIFFE workload identity</p>
+        <p>External secret manager · HSM-backed signing keys</p>
+        <p>SBOM + signed images + KEV-tracked patch SLA</p>
+        <p>Quarterly red-team · annual pen-test</p>
+      </div>
+    </div>
+    <div class="card good">
+      <div class="lab">Sustainability</div>
+      <div class="v">
+        <p>Cost-aware autoscaling · spot for non-critical pools</p>
+        <p>AI workloads scheduled by grid carbon intensity</p>
+        <p>Per-domain efficiency dashboards · monthly FinOps</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Operating Posture</span><span>31 / 33</span></div>
+</section>
+
+<!-- ===================== 31 · RISKS ===================== -->
+<section data-transition="slide" class="slide-with-rail">
+  <div class="slide-rail"><div class="badge">32</div><div class="tick"></div></div>
+  <div class="eyebrow">Risks · mitigations</div>
+  <h2 style="font-size: 2.2em;">What could go wrong. <span style="color: var(--mute);">What we do about it.</span></h2>
+
+  <table class="clean compact" style="margin-top: 14px;">
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>3-month MVP scope creep</td><td><span class="pill pink">High</span></td><td>Scope frozen at sign-off · weekly cut-line review · deferral list visible</td></tr>
+      <tr><td>Regulator surprise per market</td><td><span class="pill pink">High</span></td><td>Tenant profiles absorb new rules as configuration · quarterly desk-checks</td></tr>
+      <tr><td>OCS latency drift under load</td><td><span class="pill amber">Medium</span></td><td>In-process model · automated latency gate in CI · 2× peak soak</td></tr>
+      <tr><td>Aggregator / SIP trunk reliability</td><td><span class="pill amber">Medium</span></td><td>Dual peers · LCR with quality feedback · auto-failover</td></tr>
+      <tr><td>IMS interop with host MNO (M2)</td><td><span class="pill pink">High</span></td><td>Conformance harness early · vendor support · fallback to fixed VoIP</td></tr>
+      <tr><td>Hallucinated agent advice</td><td><span class="pill amber">Medium</span></td><td>No auto-send · agent edits before customer message</td></tr>
+      <tr><td>Single-region availability (MVP)</td><td><span class="pill amber">Medium</span></td><td>Pilot scope · multi-region DR scheduled M2 · pilot SLOs reflect this</td></tr>
+      <tr><td>Audit-chain key compromise</td><td><span class="pill amber">Low</span></td><td>HSM-backed keys · multi-party rotation · TSA + ledger anchor as second witness</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span class="brand-mini">OmniOss · Risks</span><span>32 / 33</span></div>
+</section>
+
+<!-- ===================== 32 · CLOSING ===================== -->
+<section data-transition="fade">
+  <div class="stage">
+    <div class="eyebrow">Why now</div>
+    <h1 style="font-size: 4.6em; line-height: 1.0;">
+      <span style="display:block;">Build modern.</span>
+      <span style="display:block;">Build compliant.</span>
+      <span style="display:block; background: linear-gradient(110deg, var(--accent), var(--accent-2), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent;">Build smart.</span>
+    </h1>
+    <p style="font-size: 1.05em; color: var(--ink-2); max-width: 1080px; margin-top: 22px; font-weight: 300;">
+      <strong>OmniOss</strong> — a single platform for a generation of operators that won't tolerate the legacy stack.
+    </p>
+    <div class="sigline">3-Month MVP &nbsp;·&nbsp; 18-Month v1 &nbsp;·&nbsp; Multi-Year Ambition</div>
+  </div>
+  <div class="footer"><span class="brand-mini">OmniOss · Confidential</span><span>33 / 33</span></div>
+</section>
+
+</div>
+</div>
+
+<!-- Reveal.js + Mermaid -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    securityLevel: 'loose',
+    flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: true },
+    sequence:  { useMaxWidth: true, mirrorActors: false },
+    gantt:     { useWidth: 1100, fontSize: 12, sectionFontSize: 14, leftPadding: 130, gridLineStartPadding: 35 },
+    themeVariables: {
+      fontFamily: 'Inter, system-ui, sans-serif',
+      fontSize:   '14px',
+      primaryColor: '#101218',
+      primaryBorderColor: '#ff8a3d',
+      primaryTextColor: '#f6f7fb',
+      lineColor: '#3a3f50',
+      clusterBkg: '#0c0e14',
+      clusterBorder: '#3a3f50',
+      tertiaryColor: '#0a0c12',
+      noteBkgColor: '#1a1d28',
+      noteTextColor: '#c8cbd6'
+    }
+  });
+
+  // Pre-bake every diagram to SVG via the explicit render API.
+  // Avoids reveal.js's hidden-slide measurement problem.
+  async function renderAllMermaid() {
+    const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
+    for (let i = 0; i < blocks.length; i++) {
+      const code = blocks[i].textContent.trim();
+      const id = `m-${i}-${Date.now()}`;
+      const wrap = document.createElement('div');
+      wrap.className = 'mermaid';
+      wrap.setAttribute('data-source', 'pre');
+      blocks[i].parentNode.replaceChild(wrap, blocks[i]);
+      try {
+        const { svg } = await mermaid.render(id, code);
+        wrap.innerHTML = svg;
+      } catch (e) {
+        console.error('Mermaid render error in block', i, e);
+        wrap.innerHTML = `<div class="mermaid-error">Diagram error: ${(e && e.message) || e}</div>`;
+      }
+    }
+  }
+
+  renderAllMermaid().then(() => {
+    Reveal.initialize({
+      width: 1280, height: 800,
+      margin: 0.04,
+      minScale: 0.35, maxScale: 1.8,
+      transition: 'fade',
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      navigationMode: 'linear',
+      fragments: false
+    }).then(() => {
+      document.querySelectorAll('.fragment').forEach(el => el.classList.add('visible'));
+    });
+  });
+</script>
+</body>
+</html>
